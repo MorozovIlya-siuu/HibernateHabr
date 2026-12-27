@@ -66,9 +66,7 @@ mvn test -Dtest=PublicationMapperTest # один класс
 | Классы (Class) | 76% |
 | Ветки (Branch) | 44% |
 
-Инструмент — coverage-раннер IntelliJ IDEA. Нулевое покрытие Main и
-config/HibernateUtil осознанно: точка входа и инфраструктура проверяются
-интеграционным прогоном, а не юнитами (принцип изоляции пирамиды).
+Инструмент — coverage-раннер IntelliJ IDEA. 
 
 ## Непрерывная интеграция
 
