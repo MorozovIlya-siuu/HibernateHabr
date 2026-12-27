@@ -1,9 +1,10 @@
 # HibernateHabr — лабораторная работа 5 (Тестирование ПО)
 
-Код в СКВ: https://github.com/ТВОЙ_НИК/HibernateHabr
+Код в СКВ: https://github.com/MorozovIlya-siuu/HibernateHabr
 
 ## Структура всего проекта с тестами
 
+```
 HibernateHabr/
 ├── README.md ← этот отчёт
 ├── pom.xml ← JUnit5, Mockito, H2, Hibernate
@@ -35,6 +36,7 @@ HibernateHabr/
 └── resources/
 ├── hibernate.cfg.xml ← тестовая БД habrdb_test, create-drop
 └── pages/ ← page1.html, page2.html (фикстуры)
+```
 
 
 ## Пирамида тестирования
@@ -48,8 +50,11 @@ HibernateHabr/
 
 ## Запуск тестов
 
-mvn test # все тесты
+```bash
+mvn test                              # все тесты
 mvn test -Dtest=PublicationMapperTest # один класс
+```
+
 Покрытие: правый клик по src/test/java → Run 'All Tests' with Coverage.
 
 ## Покрытие
