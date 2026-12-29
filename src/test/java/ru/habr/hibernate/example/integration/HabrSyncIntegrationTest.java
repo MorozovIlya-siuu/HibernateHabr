@@ -138,6 +138,27 @@ class HabrSyncIntegrationTest {
         service.saveOrUpdateArticles(List.of(dto(null, "https://habr.com/ru/articles/1/", 100, "4.50")));
         assertEquals(0, count("authors"));
         assertEquals(0, count("publications"));
+        assertEquals(0, count("categories"));
+        assertEquals(0, count("infos"));
+        assertEquals(0, count("publication_categories"));
+    }
+
+    @Test
+    void authorChangeKeepsPublication() {
+        String url = "https://habr.com/ru/articles/1/";
+        ParsedPublicationDto base = dto("A", url, 100, "4.50");
+        service.saveOrUpdateArticles(List.of(base));
+
+        // та же статья (тот же URL), но с другим автором
+        service.saveOrUpdateArticles(List.of(new ParsedPublicationDto(
+                base.title(), base.publishedAt(), base.readingTime(), base.viewsCount(),
+                base.previewText(), base.imageUrl(), url,
+                new ParsedPublicationDto.ParsedAuthorDto("other", "Other", base.author().rating(), 1),
+                base.categories())));
+
+        assertEquals(1, count("publications"));
+        inTx(s -> assertEquals("other",
+                pubRepo.findByFullTextUrl(url).orElseThrow().getAuthor().getNickname()));
     }
 
     @Test

@@ -80,12 +80,11 @@ public class PublicationMapper {
             // fullTextUrl — ключ поиска статьи, не меняем
         }
 
-        // Автор мог смениться: перепривязываем через хелперы синхронизации
+        // Автор мог смениться. Из коллекции старого автора статью НЕ убираем:
+        // там orphanRemoval = true, и Hibernate посчитал бы её "сиротой" на удаление.
+        // FK author_id меняет владеющая сторона (addPublication вызывает setAuthor).
         Author old = existing.getAuthor();
         if (old == null || !old.equals(author)) {
-            if (old != null) {
-                old.getPublications().remove(existing);
-            }
             author.addPublication(existing);
         }
 

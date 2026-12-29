@@ -11,6 +11,8 @@
    транзакция откатывается, ни в одной таблице нет «осиротевших» записей.
 4. **publicationStableInHashSetBeforeAndAfterSave** — equals/hashCode:
    Publication не теряется в HashSet ни до save (id==null), ни после (id присвоен).
+5. **authorChangeKeepsPublication** — у существующей статьи сменился автор:
+   статья остаётся в базе (одна строка) и привязана к новому автору.
 
 ### Ход проведения тестов
 
@@ -30,6 +32,8 @@
 6. Сценарий 4: две transient-статьи с одним бизнес-ключом кладутся в HashSet
    (size=1); после save автора/категории и статьи id присвоен, contains=true,
    size остаётся 1.
-7. Запуск: `mvn test -Dtest=HabrSyncIntegrationTest`.
-8. Результат: четыре теста зелёные; @AfterAll закрывает фабрику (create-drop
+7. Сценарий 5: та же статья (тот же URL) сохраняется повторно с другим
+   автором; count(publications)=1, у статьи автор other.
+8. Запуск: `mvn test -Dtest=HabrSyncIntegrationTest`.
+9. Результат: пять тестов; @AfterAll закрывает фабрику (create-drop
    удаляет схему).

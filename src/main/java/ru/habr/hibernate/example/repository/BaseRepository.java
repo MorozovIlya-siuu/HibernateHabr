@@ -1,6 +1,5 @@
 package ru.habr.hibernate.example.repository;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 
